@@ -1,13 +1,19 @@
-# Documento de Requisitos de Negócios - LabPrice
+# Documento de Requisitos de Negócios (BRD) - LabPrice
 
 ## 1. Visão Geral do Projeto
 O **LabPrice** é um sistema interno de precificação e gestão de catálogo focado em impressão 3D. O objetivo central é automatizar o cálculo de custos de produção (considerando material, energia, desgaste de máquina e pós-processamento) e garantir a aplicação correta de margens de lucro e taxas de marketplace, transformando orçamentos validados em produtos catalogados.
 
-## 2. Atores do Sistema
+## 2. Tecnologias e Arquitetura
+Para garantir a escalabilidade, manutenibilidade e facilidade de testes, o projeto adotará as seguintes diretrizes técnicas:
+* **Linguagem:** JavaScript (Node.js).
+* **Framework:** Express.js.
+* **Padrão Arquitetural:** Separação de responsabilidades em camadas utilizando **Models** (Dados/Regras em Memória), **Services** (Regras de Negócio e Cálculos) e **Controllers** (Gestão das Requisições e Respostas HTTP).
+* **Documentação de API:** Implementação do **Swagger** para mapeamento interativo e visual de todos os endpoints, parâmetros e retornos.
+
+## 3. Atores do Sistema
 * **Administrador (Usuário):** Único ator previsto para esta versão. Tem acesso total ao sistema para realizar cálculos, gerenciar o catálogo de produtos e administrar (consultar) outros usuários permitidos.
 
-## 3. Requisitos Funcionais (RF)
-Os Requisitos Funcionais descrevem as ações que o sistema deve ser capaz de executar.
+## 4. Requisitos Funcionais (RF)
 
 * **RF01 - Cadastro de Usuários:** O sistema deve permitir o cadastro de novos usuários informando username, email e senha.
 * **RF02 - Autenticação:** O sistema deve permitir o login de usuários via email e senha.
@@ -17,15 +23,16 @@ Os Requisitos Funcionais descrevem as ações que o sistema deve ser capaz de ex
 * **RF06 - Gestão de Produtos (CRUD):** O sistema deve permitir listar, visualizar detalhes, atualizar parâmetros e excluir produtos do catálogo.
 * **RF07 - Detalhamento de Custos:** Ao visualizar um produto, o sistema deve exibir a quebra detalhada dos custos (material, energia, consumíveis, risco, produção e lucro), além do preço final de venda.
 
-## 4. Requisitos Não Funcionais (RNF)
-Os Requisitos Não Funcionais descrevem restrições e atributos de qualidade do sistema.
+## 5. Requisitos Não Funcionais (RNF)
 
-* **RNF01 - Persistência de Dados:** O banco de dados deve ser implementado em memória local (estruturas de dados da própria linguagem/framework).
-* **RNF02 - Segurança de Sessão:** O sistema de login deve utilizar tokens JWT (JSON Web Token) para gerenciar a autenticação e autorização das requisições.
-* **RNF03 - Formato de Comunicação:** A API deve receber e retornar dados exclusivamente no formato JSON.
+* **RNF01 - Stack e Framework:** O backend deve ser desenvolvido exclusivamente em JavaScript utilizando a framework Express.
+* **RNF02 - Estrutura de Código:** A aplicação deve obrigatoriamente seguir a arquitetura dividida em `Controllers`, `Services` e `Models`.
+* **RNF03 - Documentação Viva:** A API deve ser integralmente documentada via Swagger, acessível em uma rota específica (ex: `/api-docs`), detalhando schemas de requisição e resposta.
+* **RNF04 - Persistência de Dados:** O banco de dados deve ser implementado em memória local (estruturas de dados da própria linguagem/framework).
+* **RNF05 - Segurança de Sessão:** O sistema de login deve utilizar tokens JWT (JSON Web Token) para gerenciar a autenticação e autorização das requisições.
+* **RNF06 - Formato de Comunicação:** A API deve receber e retornar dados exclusivamente no formato JSON.
 
-## 5. Regras de Negócio (RN)
-As Regras de Negócio são premissas ou restrições que guiam o comportamento do sistema.
+## 6. Regras de Negócio (RN)
 
 * **RN01 - Restrições de Credenciais:** * O `username` não pode conter caracteres especiais.
   * O `email` deve passar por validação de formato.
@@ -35,8 +42,8 @@ As Regras de Negócio são premissas ou restrições que guiam o comportamento d
 * **RN04 - Variáveis Opcionais:** As taxas de *Depreciação da Máquina* e *Taxa de Falha* são desativadas por padrão, devendo ser explicitamente ativadas pelo usuário no momento do cálculo.
 * **RN05 - Cálculo de Preço Final:** Se houver uma taxa de envio em porcentagem (taxa de plataforma/marketplace), ela deve ser calculada sobre o preço de venda final, e não sobre o custo de produção, garantindo a margem de lucro líquido intacta.
 
-## 6. Fórmulas de Cálculo Base
-Para fins de rastreabilidade técnica, as seguintes lógicas matemáticas devem ser aplicadas no motor de precificação (RF04):
+## 7. Fórmulas de Cálculo Base
+Para fins de rastreabilidade técnica, as seguintes lógicas matemáticas devem ser aplicadas no motor de precificação (RF04), localizadas na camada de *Service*:
 
 1. **Custo de Material:** `(Gramas / 1000) * Custo_Kg`
 2. **Custo de Energia:** `(Potência_W / 1000) * Tempo_Horas * Tarifa_Kwh`
