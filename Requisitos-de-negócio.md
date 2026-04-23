@@ -1,4 +1,4 @@
-# Documento de Requisitos de Negócios (BRD) - LabPrice
+# Documento de Requisitos de Negócios - LabPrice
 
 ## 1. Visão Geral do Projeto
 O **LabPrice** é um sistema interno de precificação e gestão de catálogo focado em impressão 3D. O objetivo central é automatizar o cálculo de custos de produção (considerando material, energia, desgaste de máquina e pós-processamento) e garantir a aplicação correta de margens de lucro e taxas de marketplace, transformando orçamentos validados em produtos catalogados.
